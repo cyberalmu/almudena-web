@@ -1,7 +1,6 @@
 ---
 title: "NotebookLM: cuando resumir no es comprender"
 date: 2025-11-24
-image: /img/Newsletter241125_Portada.png
 tags:
   - IA generativa
   - Educación

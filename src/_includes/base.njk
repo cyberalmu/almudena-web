@@ -23,13 +23,13 @@
             <a href="/" class="nav-logo">Almudena Díaz García</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="/#sobre-mi">Sobre mí</a></li>
-                <li><a href="/#trabajo">En qué trabajo</a></li>
-                <li><a href="/#testimonios">Opiniones</a></li>
+                <li><a href="/#temas">Temas</a></li>
+                <li><a href="/#proximamente">Próximamente</a></li>
                 <li><a href="/#newsletter">Newsletter</a></li>
-                <li><a href="/#medios">Medios</a></li>
+                <li><a href="/#medios">Intervenciones</a></li>
                 <li><a href="/#contacto">Contacto</a></li>
             </ul>
-            <button class="nav-mobile-toggle" id="navToggle" aria-label="Menú">
+            <button class="nav-mobile-toggle" id="navToggle" aria-label="Menú" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -68,9 +68,9 @@
         // Mobile menu
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
-        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navToggle.addEventListener('click', () => navToggle.setAttribute('aria-expanded', String(navLinks.classList.toggle('open'))));
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => navLinks.classList.remove('open'));
+            link.addEventListener('click', () => { navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); });
         });
 
         // Scroll reveal
@@ -79,47 +79,6 @@
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
         }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
         revealEls.forEach(el => observer.observe(el));
-
-        // Testimonials carousel
-        const track = document.getElementById('carouselTrack');
-        if (track) {
-            const slides = track.querySelectorAll('.carousel-slide');
-            const dotsContainer = document.getElementById('carouselDots');
-            const prevBtn = document.getElementById('carouselPrev');
-            const nextBtn = document.getElementById('carouselNext');
-            let current = 0;
-            let autoplay;
-
-            // Create dots
-            slides.forEach((_, i) => {
-                const dot = document.createElement('button');
-                dot.classList.add('carousel-dot');
-                if (i === 0) dot.classList.add('active');
-                dot.addEventListener('click', () => goTo(i));
-                dotsContainer.appendChild(dot);
-            });
-
-            function goTo(index) {
-                slides[current].classList.remove('active');
-                dotsContainer.children[current].classList.remove('active');
-                current = (index + slides.length) % slides.length;
-                slides[current].classList.add('active');
-                dotsContainer.children[current].classList.add('active');
-                resetAutoplay();
-            }
-
-            function resetAutoplay() {
-                clearInterval(autoplay);
-                autoplay = setInterval(() => goTo(current + 1), 6000);
-            }
-
-            prevBtn.addEventListener('click', () => goTo(current - 1));
-            nextBtn.addEventListener('click', () => goTo(current + 1));
-
-            // Init
-            slides[0].classList.add('active');
-            autoplay = setInterval(() => goTo(current + 1), 6000);
-        }
     </script>
     {% block scripts %}{% endblock %}
 </body>

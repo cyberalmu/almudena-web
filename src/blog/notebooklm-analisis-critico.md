@@ -2,7 +2,6 @@
 title: "NotebookLM no es la revolución educativa que te han vendido"
 subtitle: "Un análisis crítico del uso superficial de NotebookLM en contextos educativos, y por qué necesitamos ir más allá del hype."
 date: 2024-11-15
-image: /img/portada-notebooklm.jpg
 tags:
   - IA generativa
   - Pensamiento crítico

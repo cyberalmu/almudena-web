@@ -2,7 +2,6 @@
 title: "68,4% de mis estudiantes cambió su forma de usar IA. Así lo hice."
 subtitle: "Resultados de una intervención pedagógica de 4 semanas en la UPM que demuestra que el uso crítico de IA se puede enseñar."
 date: 2025-01-20
-image: /img/portada-intervencion.jpg
 tags:
   - Pedagogía
   - Datos
