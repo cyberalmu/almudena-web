@@ -5,6 +5,10 @@ description: "Un ejercicio de aula: contrastar dos fuentes antes de consultar el
 date: 2026-12-07
 linkedinUrl: "https://www.linkedin.com/pulse/primero-las-fuentes-luego-la-ia-almudena-diaz-niqfe"
 readingTime: 3
+tags:
+  - Pensamiento crítico
+  - Búsqueda de fuentes
+  - IA en educación
 ---
 
 <p>&quot;Buscad dos fuentes que discrepen sobre el mismo tema&quot;</p>
