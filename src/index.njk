@@ -308,6 +308,11 @@ pageTitle: IA y pensamiento crítico en educación
         <time datetime="{{ latest.date | isoDate }}">Última edición · {{ latest.date | readableDate }}</time>
         <h3 id="latest-newsletter-title"><a href="{{ latest.url }}">{{ latest.data.title }}</a></h3>
         <p>{{ latest.data.subtitle }}</p>
+        {% if latest.data.tags %}
+        <div class="blog-card-tags" style="margin-top:.7rem" aria-label="Temas de la edición">
+          {% for tag in latest.data.tags %}{% if tag != "post" %}<span class="blog-card-tag">{{ tag | escape }}</span>{% endif %}{% endfor %}
+        </div>
+        {% endif %}
         <details class="newsletter-reader">
           <summary>Leer la edición completa aquí</summary>
           <div class="prose">{{ latest.templateContent | safe }}</div>
