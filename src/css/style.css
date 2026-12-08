@@ -1669,3 +1669,20 @@ body .hero-label,body .media-badge{background:var(--warm);color:var(--accent-dar
 .newsletter-picks li+li{border-top:1px solid var(--warm);padding-top:.8rem;margin-top:.8rem}
 .newsletter-picks h4{margin:0 0 .25rem;line-height:1.35}
 @media(max-width:760px){.newsletter-window{grid-template-columns:minmax(0,1fr)}}
+
+/* The invitation stays in the existing navigation, never as a floating overlay. */
+.about-publication { margin-top: clamp(1.5rem, 4vw, 3rem); }
+@media (min-width: 769px) {
+    .nav-links { align-items: center; gap: clamp(.85rem, 2vw, 2rem); }
+    .nav-links .nav-contact {
+        display: inline-block;
+        padding: .5rem .85rem;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--accent);
+        white-space: nowrap;
+    }
+    .nav-links .nav-contact:hover,
+    .nav-links .nav-contact:focus-visible { background: var(--accent); color: var(--paper); }
+}
