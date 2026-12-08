@@ -1656,3 +1656,16 @@ body .hero-label,body .media-badge{background:var(--warm);color:var(--accent-dar
 
 
 .blog-header-actions{margin-top:20px}.post-sidebar a:focus-visible,.blog-page a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* On-site newsletter reader */
+.newsletter-window{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+.newsletter-reader{margin:1rem 0;overflow-wrap:anywhere}
+.newsletter-reader summary{cursor:pointer;font-weight:700;color:var(--accent-dark)}
+.newsletter-reader summary:focus-visible{outline:2px solid var(--accent-dark);outline-offset:3px}
+.newsletter-reader .prose{margin-top:1rem;max-width:70ch}
+.newsletter-reader .prose p{margin:0 0 1em}
+.newsletter-reader .prose h2{margin:1.1em 0 .45em;font-size:1.3rem}
+.newsletter-picks ul{list-style:none;padding:0;margin:.65rem 0 0}
+.newsletter-picks li+li{border-top:1px solid var(--warm);padding-top:.8rem;margin-top:.8rem}
+.newsletter-picks h4{margin:0 0 .25rem;line-height:1.35}
+@media(max-width:760px){.newsletter-window{grid-template-columns:minmax(0,1fr)}}
